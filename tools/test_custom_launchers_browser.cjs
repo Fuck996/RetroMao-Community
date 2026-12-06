@@ -27,14 +27,17 @@ const root = path.join(__dirname, "..");
       await page.waitForFunction(({ locale, size }) => {
         const frame = document.querySelector("#frame"), doc = frame.contentDocument;
         return new URL(frame.contentWindow.location.href).searchParams.get("case") === locale + size &&
-          doc?.documentElement?.lang === locale && doc.querySelectorAll(".entry").length === 2;
+          doc?.documentElement?.lang === locale && !doc.getElementById("add").disabled;
       }, { locale, size });
-      await frame.locator(".entry").first().waitFor();
+      assert.equal(await frame.locator(".entry").count(), 0);
+      assert.equal(await frame.locator("#empty").isVisible(), true);
       await frame.locator("#add").tap();
       await frame.locator("#editor[open]").waitFor();
-      assert.equal(await frame.locator("#platform").inputValue(), "3ds");
-      assert.equal(await frame.locator("#package").inputValue(), "io.github.azaharplus.android");
-      assert.equal(await frame.locator("#activity").inputValue(), "org.citra.citra_emu.activities.EmulationActivity");
+      for (const field of ["#name", "#package", "#activity", "#mime"]) {
+        assert.equal(await frame.locator(field).inputValue(), "");
+      }
+      assert.equal(await frame.locator("#action").inputValue(), "android.intent.action.VIEW");
+      assert.equal(await frame.locator("#rom-data").isChecked(), true);
       const actual = page.frames().find(item => item.url().includes("/plugin/"));
       assert.equal(await actual.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       assert.equal(await frame.locator("#save").evaluate(element => { const r = element.getBoundingClientRect(); return r.bottom <= innerHeight && r.top >= 0; }), true);
@@ -44,6 +47,8 @@ const root = path.join(__dirname, "..");
       }
       await frame.locator("#platform").selectOption("nds");
       await frame.locator("#name").fill("Browser custom entry");
+      await frame.locator("#package").fill("org.example.emulator");
+      await frame.locator("#activity").fill("org.example.emulator.EmulationActivity");
       await frame.locator("#package").focus(); await page.keyboard.press("ArrowDown");
       assert.notEqual(await actual.evaluate(() => document.activeElement.id), "package");
       await frame.locator("#save").tap();
@@ -52,7 +57,7 @@ const root = path.join(__dirname, "..");
       await card.waitFor();
       await card.locator("button").nth(1).tap();
       await card.locator("button").nth(1).waitFor({ state: "visible" });
-      await page.waitForFunction(() => document.querySelector("#frame").contentDocument.querySelectorAll(".entry")[2].querySelectorAll("button")[1].disabled);
+      await page.waitForFunction(() => document.querySelector("#frame").contentDocument.querySelector(".entry").querySelectorAll("button")[1].disabled);
       await card.locator("button").first().tap();
       await frame.locator("#name").fill("Edited custom entry");
       if (!await frame.locator("#extras").isVisible()) await frame.locator("summary").tap();
@@ -65,11 +70,12 @@ const root = path.join(__dirname, "..");
       await frame.locator("#confirmation[open]").waitFor();
       await frame.locator("#delete-confirm").tap();
       await edited.waitFor({ state: "hidden" });
-      assert.equal(await frame.locator(".entry").count(), 2);
+      assert.equal(await frame.locator(".entry").count(), 0);
+      assert.equal(await frame.locator("#empty").isVisible(), true);
       assert.equal(await frame.locator("#error").isVisible(), false);
     }
     assert.deepEqual(errors, []);
-    process.stdout.write("Custom launch entries: four locales, 16:9/4:3/1:1, Azahar defaults, create/edit/delete/default, touch and directional focus passed. Preview fixtures only.\n");
+    process.stdout.write("Custom launch entries: four locales, 16:9/4:3/1:1, empty defaults, create/edit/delete/default, touch and directional focus passed. Preview fixtures only.\n");
   } finally {
     if (browser) await browser.close();
     if (server.exitCode === null) {

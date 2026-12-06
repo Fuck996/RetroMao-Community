@@ -55,7 +55,8 @@
   function edit(entry = null) {
     if (busy) return;
     expected = entry ? clone(entry) : null;
-    fill(entry ?? catalog.defaults[0]); $("form-error").textContent = "";
+    fill(entry ?? { platforms: [catalog.platforms[0]?.id ?? ""], name: "", packageName: "", activity: "" });
+    $("form-error").textContent = "";
     document.querySelector(".advanced").open = !!entry && (Object.keys(entry.extras ?? {}).length > 0 || (entry.flags ?? []).length > 0);
     $("editor-title").textContent = text(entry ? "edit" : "add");
     sizeViewport(); $("editor").showModal(); $("platform").focus();
@@ -79,7 +80,6 @@
     $("confirmation").showModal(); document.querySelector("#confirmation button[value=cancel]").focus();
   }
   $("add").addEventListener("click", () => edit());
-  $("preset").addEventListener("click", () => { fill(catalog.defaults[0]); $("form-error").textContent = ""; });
   $("cancel").addEventListener("click", () => $("editor").close());
   $("form").addEventListener("submit", async event => {
     event.preventDefault(); if (busy) return;

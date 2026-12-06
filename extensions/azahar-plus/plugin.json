@@ -4,38 +4,16 @@
   "id": "azahar-plus",
   "name": "自定义启动入口",
   "author": "4NPC",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "minAppVersion": "0.9.141",
   "defaultLocale": "zh-Hans",
-  "description": "选择平台并自定义模拟器启动参数，默认预填 Azahar Plus。",
+  "description": "选择平台并自定义模拟器启动参数。",
   "iconName": "gamepad",
   "category": "emulators",
-  "emulators": [
-    {
-      "id": "coexist",
-      "name": "Azahar Plus (+AzaharPlus+)",
-      "packageName": "io.github.azaharplus.android",
-      "activity": "org.citra.citra_emu.activities.EmulationActivity",
-      "platforms": [
-        "3ds"
-      ],
-      "mimeType": "application/octet-stream"
-    },
-    {
-      "id": "replace",
-      "name": "AzaharPlus",
-      "packageName": "io.github.lime3ds.android",
-      "activity": "org.citra.citra_emu.activities.EmulationActivity",
-      "platforms": [
-        "3ds"
-      ],
-      "mimeType": "application/octet-stream"
-    }
-  ],
   "localizations": {
     "zh-Hant": {
       "name": "自訂啟動入口",
-      "description": "選擇平台並自訂模擬器啟動參數，預設填入 Azahar Plus。",
+      "description": "選擇平台並自訂模擬器啟動參數。",
       "pages": {
         "main": "自訂啟動入口"
       },
@@ -44,10 +22,8 @@
         "intro": "為平台新增模擬器啟動入口，由你設定參數。",
         "add": "新增入口",
         "empty": "尚無啟動入口",
-        "emptyHint": "新增入口時預設填入 Azahar Plus。",
+        "emptyHint": "選擇平台後填寫啟動參數。",
         "launchHint": "儲存後可在遊戲的模擬器選擇中使用，也可設為平台預設。",
-        "presetHint": "新入口預設填入 Azahar Plus，所有參數均可修改。",
-        "preset": "填入 Azahar Plus",
         "stepOne": "1 · 選擇平台",
         "stepTwo": "2 · 填入啟動參數",
         "platform": "平台",
@@ -85,7 +61,7 @@
     },
     "en": {
       "name": "Custom launch entries",
-      "description": "Choose a platform and customize emulator launch parameters, prefilled with Azahar Plus.",
+      "description": "Choose a platform and configure emulator launch parameters.",
       "pages": {
         "main": "Custom launch entries"
       },
@@ -94,10 +70,8 @@
         "intro": "Add emulator launch entries for each platform with your own parameters.",
         "add": "Add entry",
         "empty": "No launch entries yet",
-        "emptyHint": "Add an entry with Azahar Plus prefilled.",
+        "emptyHint": "Choose a platform and enter its launch parameters.",
         "launchHint": "Saved entries appear in the game emulator selector and can be set as the platform default.",
-        "presetHint": "New entries start with Azahar Plus. Every parameter is editable.",
-        "preset": "Fill Azahar Plus",
         "stepOne": "1 · Choose platform",
         "stepTwo": "2 · Enter launch parameters",
         "platform": "Platform",
@@ -135,7 +109,7 @@
     },
     "ja": {
       "name": "カスタム起動設定",
-      "description": "プラットフォームと起動パラメーターを設定します。初期値は Azahar Plus です。",
+      "description": "プラットフォームと起動パラメーターを設定します。",
       "pages": {
         "main": "カスタム起動設定"
       },
@@ -144,10 +118,8 @@
         "intro": "プラットフォームごとにエミュレーターの起動先とパラメーターを追加します。",
         "add": "起動設定を追加",
         "empty": "起動設定がありません",
-        "emptyHint": "追加時は Azahar Plus の設定が入力されます。",
+        "emptyHint": "プラットフォームを選び、起動パラメーターを入力します。",
         "launchHint": "保存した設定はゲームのエミュレーター選択に表示され、プラットフォームの既定にも設定できます。",
-        "presetHint": "新規設定には Azahar Plus が入力されます。すべて編集できます。",
-        "preset": "Azahar Plus を入力",
         "stepOne": "1 · プラットフォームを選択",
         "stepTwo": "2 · 起動パラメーターを入力",
         "platform": "プラットフォーム",
@@ -197,10 +169,8 @@
     "intro": "为平台添加模拟器启动入口，参数由你决定。",
     "add": "添加入口",
     "empty": "还没有启动入口",
-    "emptyHint": "添加一个入口，默认预填 Azahar Plus。",
+    "emptyHint": "选择平台后填写启动参数。",
     "launchHint": "保存后可在游戏的模拟器选择中使用，也可设为平台默认。",
-    "presetHint": "新入口默认预填 Azahar Plus，可修改全部参数。",
-    "preset": "填入 Azahar Plus",
     "stepOne": "1 · 选择平台",
     "stepTwo": "2 · 填入启动参数",
     "platform": "平台",
