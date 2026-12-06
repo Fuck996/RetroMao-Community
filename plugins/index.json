@@ -91,35 +91,6 @@
       }
     },
     {
-      "id": "azahar-plus",
-      "name": "自定义启动入口",
-      "author": "4NPC",
-      "version": "1.1.0",
-      "minAppVersion": "0.9.141",
-      "description": "选择平台并自定义模拟器启动参数，默认预填 Azahar Plus。",
-      "kind": "SCRIPT",
-      "releaseTag": "azahar-plus-1.1.0",
-      "fileName": "plugin-azahar-plus-1.1.0.zip",
-      "sizeBytes": 11664,
-      "sha256": "2ba7543063687cdb83e1fa7ea45e1866b079709b329a97aff529204464c3d58d",
-      "iconName": "gamepad",
-      "defaultLocale": "zh-Hans",
-      "localizations": {
-        "zh-Hant": {
-          "name": "自訂啟動入口",
-          "description": "選擇平台並自訂模擬器啟動參數，預設填入 Azahar Plus。"
-        },
-        "en": {
-          "name": "Custom launch entries",
-          "description": "Choose a platform and customize emulator launch parameters, prefilled with Azahar Plus."
-        },
-        "ja": {
-          "name": "カスタム起動設定",
-          "description": "プラットフォームと起動パラメーターを設定します。初期値は Azahar Plus です。"
-        }
-      }
-    },
-    {
       "id": "org.retromao.vita3k-sync",
       "name": "Vita3K ROM 同步",
       "author": "4NPC",
@@ -145,6 +116,35 @@
         "ja": {
           "name": "Vita3K ROM 同期",
           "description": "Vita3K のゲーム本体・更新・DLC・ライセンスを同期。"
+        }
+      }
+    },
+    {
+      "id": "azahar-plus",
+      "name": "自定义启动入口",
+      "author": "4NPC",
+      "version": "1.1.1",
+      "minAppVersion": "0.9.141",
+      "description": "选择平台并自定义模拟器启动参数。",
+      "kind": "SCRIPT",
+      "releaseTag": "azahar-plus-1.1.1",
+      "fileName": "plugin-azahar-plus-1.1.1.zip",
+      "sizeBytes": 11042,
+      "sha256": "6b7bfb03d6cb90319e52c0dcfaf4fa224c15a45999099d20d1ea22459d250af8",
+      "iconName": "gamepad",
+      "defaultLocale": "zh-Hans",
+      "localizations": {
+        "zh-Hant": {
+          "name": "自訂啟動入口",
+          "description": "選擇平台並自訂模擬器啟動參數。"
+        },
+        "en": {
+          "name": "Custom launch entries",
+          "description": "Choose a platform and configure emulator launch parameters."
+        },
+        "ja": {
+          "name": "カスタム起動設定",
+          "description": "プラットフォームと起動パラメーターを設定します。"
         }
       }
     }
